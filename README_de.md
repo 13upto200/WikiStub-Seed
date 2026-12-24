@@ -9,7 +9,6 @@
 WikiStub-Seed ist eine Wissens-Stub-Seed-Bibliothek, kein Wiki.
 
 [![WikiStub-Seed test gates](https://github.com/dev-bricks/WikiStub-Seed/actions/workflows/tests.yml/badge.svg)](https://github.com/dev-bricks/WikiStub-Seed/actions/workflows/tests.yml)
-![Tests](https://img.shields.io/badge/tests-204%20passed-brightgreen)
 [![Version](https://img.shields.io/badge/version-1.1.12-blue.svg)](pyproject.toml)
 [![Ecosystem: dev-bricks](https://img.shields.io/badge/ecosystem-dev--bricks-blue.svg)](https://github.com/dev-bricks)
 [![Umbrella: open-bricks](https://img.shields.io/badge/umbrella-open--bricks-indigo.svg)](https://github.com/open-bricks)
@@ -32,7 +31,7 @@ WikiStub-Seed ist eine Wissens-Stub-Seed-Bibliothek, kein Wiki.
 - [2. Visuelle Architektur & Systemtopologie](#2-visuelle-architektur--systemtopologie)
 - [3. Lokaler Ablauf & Abfrage-Sequenzfluss](#3-zero-egress-lebenszyklus--abfrage-sequenzfluss)
 - [4. Zielgruppen & Discoverability-Suchanfragen](#4-zielgruppen--discoverability-suchanfragen)
-- [5. Vergleichsmatrix gegenüber Alternativen](#5-vergleichsmatrix-gegenüber-alternativen)
+- [5. Eigenschaften im Überblick](#5-vergleichsmatrix-gegenüber-alternativen)
 - [6. Laufzeitverhalten und Belege](#6-governance--laufzeit-invarianten-matrix)
 - [7. Installation & Schnellstart](#7-installation--schnellstart)
 - [8. Lokaler Editiermodus & HTTP-Server (127.0.0.1)](#8-lokaler-editiermodus--http-server-127001)
@@ -185,44 +184,23 @@ WikiStub-Seed adressiert vier zentrale Entwickler- und Forscherprofile:
 - **Problem:** Das manuelle Verfassen zweisprachiger Begriffsdefinitionen über Dutzende Fachdisziplinen erfordert wochenlangen redaktionellen Aufwand.
 - **Lösung:** Stapelexport mit einem einzigen Befehl in thematisch sortierte Markdown-Ordner (`wikistub_seed_pipeline.py export --output --english`), direkt importierbar in Obsidian, Docusaurus oder MkDocs.
 
-### Relevante Suchanfragen (High-Intent SEO)
-
-| Sprache | Suchanfrage | Kontext & Absicht |
-|:---|:---|:---|
-| **DE** | `Mehrsprachige JSON Wissensbasis Python` | Lokale Begriffsdatenbank |
-| **DE** | `Lokale Wissensdatenbank für RAG und LLMs` | KI-Kontextinjektion |
-| **DE** | `Strukturierte Konzept-Stubs 12 Domänen` | Multidisziplinäre Ontologie |
-| **DE** | `Mehrsprachige JSON-Wissens-Stubs mit Python` | Strukturierte Wissensbasis |
-| **DE** | `Markdown Export für Obsidian Wissensgraphen` | Offline PKM & Obsidian |
-| **DE** | `Lokales RAG JSON Starter-Dataset Python` | Offline RAG Wissens-Scaffold |
-| **DE** | `Mehrsprachige Offline Konzept-Stubs 12 Domänen` | Domänen-Taxonomie-Seeding |
-| **EN** | `local-first multilingual json knowledge base` | RAG & context seeding |
-| **EN** | `llm context dataset 630 stubs bilingual` | LLM prompt enrichment |
-| **EN** | `rag knowledge base json python standard library` | Zero-dependency retrieval |
-| **EN** | `wikipedia stub seed dataset offline` | Clean Wikipedia alternative |
-| **EN** | `structured markdown export for obsidian knowledge vault` | Personal Knowledge Management |
-| **EN** | `local rag json starter dataset python` | Offline RAG knowledge scaffold |
-| **EN** | `multilingual offline concept stubs 12 domains` | Multi-domain taxonomy seeding |
-
 ---
 
 <a id="sec-05"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a><a id="vergleichsmatrix--alternativen"></a><a id="5-vergleichsmatrix-gegenüber-alternativen"></a>
-## 5. Vergleichsmatrix gegenüber Alternativen
+## 5. Eigenschaften im Überblick
 
-Die folgende 10-Dimensionen-Matrix vergleicht `WikiStub-Seed` mit gängigen Ansätzen zur Wissensbereitstellung und Dokumentation:
-
-| Dimension | WikiStub-Seed | Kiwix / Wikipedia-Dumps | MediaWiki / DokuWiki | Rohe Web-Scrapes (Common Crawl) | Statische Doku (Docusaurus / MkDocs) |
-|:---|:---|:---|:---|:---|:---|
-| **1. Laufzeit-Footprint** | Source-Checkout-Kernbefehle verwenden die Python-Standardbibliothek; API-Abhängigkeiten sind separat aufgeführt | Dedizierter ZIM-Reader | PHP / MySQL / Webserver | Big Data / Spark-Cluster | Node.js / Python-Env |
-| **2. Deterministisches Schema (`INV-SCHEMA-03`)** | JSON-Datensatz mit Schema-Prüfung | Unstrukturierter Wikitext | Freie Wiki-Syntax | Unstrukturierter Text-Müll | Ad-hoc Markdown / MDX |
-| **3. Parallele Sprachabbildung** | **6 Normalisierte Sprachen** | Getrennte Datenbanken | Manuelle Sprachlinks | Unausgerichtet / gemischt | Manuelle i18n-Konfiguration |
-| **4. RAG- & LLM-Aufnahmebereitschaft** | **Direkter JSON-/Markdown-Feed** | Komplexes Parsing nötig | Scraping / API erforderlich | Aufwändige Filterung nötig | Manuelle Indizierung |
-| **5. Lokale Verarbeitung und optionale Netzwerknutzung** | Lokale Dateiabläufe; optionale Übersetzung ruft Anthropic auf | Lokaler ZIM-Reader | Serverabhängig | Online-Scraping erforderlich | Lokaler Build / Web-Deploy |
-| **6. Unprivilegierter Modus (`INV-SEC-02`)** | Nutzt die Berechtigungen des gestarteten Prozesses | Anwendermodus | Erfordert oft Server-Root | N/A | Anwendermodus |
-| **7. Lokaler GUI-Editierserver (`INV-SRV-05`)** | **Integrierter `127.0.0.1`-Server** | Schreibgeschützt | Vollständiges CMS | Keine | Entwicklungs-Vorschau |
-| **8. Offline-PWA-Publisher** | Statische PWA mit Service-Worker-Cache nach dem Laden | Kiwix-Client-App | Webserver zwingend | Keine | Eigenes Plugin nötig |
-| **9. Projekt- und Abhängigkeitslizenzen** | MIT-Projektlizenz; Abhängigkeitshinweise stehen separat | CC BY-SA (Copyleft) | GPLv2+ (Copyleft) | Komplexe Urheberrechte | MIT / Apache-2.0 |
-| **10. Sicherheitsreaktion** | Reaktionsziele der Maintainer, dokumentiert in SECURITY.md | Community-Bugtracker | Security-Team-Tracker | Keine | Einzelne Maintainer |
+| Dimension | WikiStub-Seed |
+|:---|:---|
+| **1. Laufzeit-Footprint** | Source-Checkout-Kernbefehle verwenden die Python-Standardbibliothek; API-Abhängigkeiten sind separat aufgeführt |
+| **2. Deterministisches Schema (`INV-SCHEMA-03`)** | JSON-Datensatz mit Schema-Prüfung |
+| **3. Parallele Sprachabbildung** | **6 Normalisierte Sprachen** |
+| **4. RAG- & LLM-Aufnahmebereitschaft** | **Direkter JSON-/Markdown-Feed** |
+| **5. Lokale Verarbeitung und optionale Netzwerknutzung** | Lokale Dateiabläufe; optionale Übersetzung ruft Anthropic auf |
+| **6. Unprivilegierter Modus (`INV-SEC-02`)** | Nutzt die Berechtigungen des gestarteten Prozesses |
+| **7. Lokaler GUI-Editierserver (`INV-SRV-05`)** | **Integrierter `127.0.0.1`-Server** |
+| **8. Offline-PWA-Publisher** | Statische PWA mit Service-Worker-Cache nach dem Laden |
+| **9. Projekt- und Abhängigkeitslizenzen** | MIT-Projektlizenz; Abhängigkeitshinweise stehen separat |
+| **10. Sicherheitsreaktion** | Reaktionsziele der Maintainer, dokumentiert in SECURITY.md |
 
 ---
 
@@ -426,7 +404,7 @@ Das Repository steht unter der MIT-Lizenz. Die folgenden Dateien enthalten Namen
 [SECURITY.md](SECURITY.md) enthält Angaben zu unterstützten Versionen und vertraulichen Meldewegen. Die Maintainer streben eine Bestätigung innerhalb von 48 Stunden und eine erste Triage innerhalb von fünf Werktagen an; dies sind Ziele, keine garantierten Service-Level.
 
 - Vertrauliche Meldung: [GitHub Security Advisories](https://github.com/dev-bricks/WikiStub-Seed/security/advisories)
-- Direktkontakte: security@open-bricks.org, security@ellmos.ai, support@lukasgeiger.com, lukas@open-bricks.org ([SECURITY.md](SECURITY.md))
+- Direktkontakte: kontakt@lukas-geiger-ai.de ([SECURITY.md](SECURITY.md))
 ---
 
 <a id="sec-15"></a><a id="15-statische-pwa--web-publisher-architektur"></a><a id="15-englische-dokumentation--english-version"></a>
