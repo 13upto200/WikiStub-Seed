@@ -9,7 +9,6 @@
 WikiStub-Seed is a knowledge-stub seed library, not a wiki.
 
 [![WikiStub-Seed test gates](https://github.com/dev-bricks/WikiStub-Seed/actions/workflows/tests.yml/badge.svg)](https://github.com/dev-bricks/WikiStub-Seed/actions/workflows/tests.yml)
-![Tests](https://img.shields.io/badge/tests-204%20passed-brightgreen)
 [![Version](https://img.shields.io/badge/version-1.1.12-blue.svg)](pyproject.toml)
 [![Ecosystem: dev-bricks](https://img.shields.io/badge/ecosystem-dev--bricks-blue.svg)](https://github.com/dev-bricks)
 [![Umbrella: open-bricks](https://img.shields.io/badge/umbrella-open--bricks-indigo.svg)](https://github.com/open-bricks)
@@ -32,7 +31,7 @@ WikiStub-Seed is a knowledge-stub seed library, not a wiki.
 - [2. Visual Architecture & System Topology](#2-visual-architecture--system-topology)
 - [3. Local Workflow & Query Sequence Flow](#3-zero-egress-lifecycle--query-sequence-flow)
 - [4. Target Personas & Discoverability Queries](#4-target-personas--discoverability-queries)
-- [5. Comparative Matrix vs. Alternatives](#5-comparative-matrix-vs-alternatives)
+- [5. At a glance](#5-comparative-matrix-vs-alternatives)
 - [6. Runtime Behavior and Evidence Notes](#6-governance--runtime-invariants-matrix)
 - [7. Installation & Quick Start](#7-installation--quick-start)
 - [8. Local Edit Mode & HTTP Server (127.0.0.1)](#8-local-edit-mode--http-server-127001)
@@ -185,44 +184,23 @@ WikiStub-Seed is engineered to address four primary developer and researcher arc
 - **Pain Point:** Manually compiling bilingual terminology definitions across dozens of disciplines takes weeks of laborious authoring.
 - **Solution:** One-command batch export to categorized Markdown directory trees (`wikistub_seed_pipeline.py export --output --english`), easily imported into Obsidian, Docusaurus, or MkDocs.
 
-### High-Intent Discovery Search Queries
-
-| Language | Query String | Intent & Context |
-|:---|:---|:---|
-| **EN** | `multilingual json knowledge base` | RAG & context seeding |
-| **EN** | `llm context dataset 630 stubs bilingual` | LLM prompt enrichment |
-| **EN** | `rag knowledge base json python standard library` | Zero-dependency retrieval |
-| **EN** | `wikipedia stub seed dataset offline` | Clean Wikipedia alternative |
-| **EN** | `structured markdown export for obsidian knowledge vault` | Personal Knowledge Management |
-| **EN** | `local rag json starter dataset python` | Offline RAG knowledge scaffold |
-| **EN** | `multilingual offline concept stubs 12 domains` | Multi-domain taxonomy seeding |
-| **DE** | `Mehrsprachige JSON Wissensbasis Python` | Lokale Begriffsdatenbank |
-| **DE** | `Lokale Wissensdatenbank für RAG und LLMs` | KI-Kontextinjektion |
-| **DE** | `Strukturierte Konzept-Stubs 12 Domänen` | Multidisziplinäre Ontologie |
-| **DE** | `Lokale JSON Wissensverwaltung Python` | Mehrsprachige Wissens-Stubs mit optionaler externer Übersetzung |
-| **DE** | `Markdown Export für Obsidian Wissensgraphen` | Offline PKM & Obsidian |
-| **DE** | `Lokales RAG JSON Starter-Dataset Python` | Offline RAG Wissens-Scaffold |
-| **DE** | `Mehrsprachige Offline Konzept-Stubs 12 Domänen` | Domänen-Taxonomie-Seeding |
-
 ---
 
 <a id="sec-05"></a><a id="comparative-matrix-vs-alternatives"></a><a id="comparative-matrix--alternatives"></a><a id="5-comparative-matrix-vs-alternatives"></a>
-## 5. Comparative Matrix vs. Alternatives
+## 5. At a glance
 
-The following 10-dimension matrix compares `WikiStub-Seed` against common approaches for knowledge seeding and documentation:
-
-| Dimension | WikiStub-Seed | Kiwix / Wikipedia Dumps | MediaWiki / DokuWiki | Raw Web Scrapes (Common Crawl) | Static Docs (Docusaurus / MkDocs) |
-|:---|:---|:---|:---|:---|:---|
-| **1. Runtime Footprint** | Source-checkout core commands use the Python standard library; API dependencies are listed separately | Dedicated ZIM reader | PHP / MySQL / Web server | Big Data / Spark cluster | Node.js / Python env |
-| **2. Deterministic Schema (`INV-SCHEMA-03`)** | Schema-validated JSON dataset | Unstructured wikitext | Ad-hoc wiki formatting | Unstructured text noise | Ad-hoc Markdown / MDX |
-| **3. Parallel Multilingual Mapping** | **6 Normalized Languages** | Separate databases | Manual interlanguage links | Unaligned / mixed | Manual i18n configuration |
-| **4. RAG & LLM Ingestion Readiness** | **Direct JSON / Markdown feed** | Complex parsing required | Scraping / API required | Heavy tokenization needed | Manual indexing required |
-| **5. Local processing and optional network use** | Local file operations; optional translation calls Anthropic | Offline ZIM reader | Depends on hosting | Online scraping required | Local build / Web deploy |
-| **6. Unprivileged Mode (`INV-SEC-02`)** | Runs with the current process permissions | User mode | Often requires server root | N/A | User mode |
-| **7. Localhost GUI Edit Server (`INV-SRV-05`)** | **Built-in `127.0.0.1` server** | Read-only | Full server CMS | None | Dev preview server |
-| **8. Offline PWA Publisher** | Static PWA with a Service Worker cache after fetch | Kiwix client app | Server required | None | Custom plugin needed |
-| **9. Project and dependency licenses** | MIT project license; dependency terms are listed separately | CC BY-SA (Copyleft) | GPLv2+ (Copyleft) | Complex copyright status | MIT / Apache-2.0 |
-| **10. Security response** | Maintainer response targets documented in SECURITY.md | Community bug tracker | Security team tracker | None | Individual maintainers |
+| Dimension | WikiStub-Seed |
+|:---|:---|
+| **1. Runtime Footprint** | Source-checkout core commands use the Python standard library; API dependencies are listed separately |
+| **2. Deterministic Schema (`INV-SCHEMA-03`)** | Schema-validated JSON dataset |
+| **3. Parallel Multilingual Mapping** | **6 Normalized Languages** |
+| **4. RAG & LLM Ingestion Readiness** | **Direct JSON / Markdown feed** |
+| **5. Local processing and optional network use** | Local file operations; optional translation calls Anthropic |
+| **6. Unprivileged Mode (`INV-SEC-02`)** | Runs with the current process permissions |
+| **7. Localhost GUI Edit Server (`INV-SRV-05`)** | **Built-in `127.0.0.1` server** |
+| **8. Offline PWA Publisher** | Static PWA with a Service Worker cache after fetch |
+| **9. Project and dependency licenses** | MIT project license; dependency terms are listed separately |
+| **10. Security response** | Maintainer response targets documented in SECURITY.md |
 
 ---
 
@@ -426,7 +404,7 @@ The repository is licensed under MIT. The files below provide attribution and a 
 Use [SECURITY.md](SECURITY.md) for supported-version information and private reporting options. Maintainers aim to acknowledge reports within 48 hours and perform an initial triage within five business days; these are response targets, not guaranteed service levels.
 
 - Private Reporting: [GitHub Security Advisories](https://github.com/dev-bricks/WikiStub-Seed/security/advisories)
-- Direct Contacts: security@open-bricks.org, security@ellmos.ai, support@lukasgeiger.com, lukas@open-bricks.org ([SECURITY.md](SECURITY.md))
+- Direct Contacts: kontakt@lukas-geiger-ai.de ([SECURITY.md](SECURITY.md))
 ---
 
 <a id="sec-15"></a><a id="15-static-pwa--web-publisher-architecture"></a><a id="15-german-documentation--deutsche-version"></a>

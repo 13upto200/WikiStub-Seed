@@ -1,5 +1,9 @@
 # Security Policy / Sicherheitsrichtlinie
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 [English](#english) | [Deutsch](#deutsch)
 
 ## Deutsch
@@ -22,11 +26,7 @@ Die Maintainer bemühen sich, eine Sicherheitsmeldung innerhalb von 48 Stunden z
 
 Bitte eröffne für eine vermutete Schwachstelle kein öffentliches Issue. Nutze nach Möglichkeit [GitHub Private Vulnerability Reporting](https://github.com/dev-bricks/WikiStub-Seed/security/advisories/new) oder einen der veröffentlichten Kontakte:
 
-- `security@open-bricks.org`
-- `security@dev-bricks.org`
-- `security@ellmos.ai`
-- `support@lukasgeiger.com`
-- `lukas@open-bricks.org`
+- `kontakt@lukas-geiger-ai.de`
 - GitHub: [@lukisch](https://github.com/lukisch)
 
 Nenne die betroffene Version/Revision, beobachtetes Verhalten, reproduzierbare Schritte und mögliche Auswirkungen. Füge keine echten Zugangsdaten oder Nutzerdaten bei.
@@ -60,11 +60,7 @@ Maintainers aim to acknowledge a security report within 48 hours, perform an ini
 
 Please do not open a public issue for a suspected vulnerability. Use [GitHub Private Vulnerability Reporting](https://github.com/dev-bricks/WikiStub-Seed/security/advisories/new) when available, or contact one of the published addresses:
 
-- `security@open-bricks.org`
-- `security@dev-bricks.org`
-- `security@ellmos.ai`
-- `support@lukasgeiger.com`
-- `lukas@open-bricks.org`
+- `kontakt@lukas-geiger-ai.de`
 - GitHub: [@lukisch](https://github.com/lukisch)
 
 Include the affected version/revision, observed behavior, reproduction steps, and potential impact. Do not attach real credentials or user data.

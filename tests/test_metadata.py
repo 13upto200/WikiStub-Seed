@@ -234,11 +234,7 @@ def test_security_policy_invariants():
     assert "[Deutsch](#deutsch)" in content
     version = _pyproject_version(PROJECT_ROOT / "pyproject.toml")
     assert version and f"`{version}`" in content
-    assert "security@open-bricks.org" in content
-    assert "security@dev-bricks.org" in content
-    assert "security@ellmos.ai" in content
-    assert "support@lukasgeiger.com" in content
-    assert "lukas@open-bricks.org" in content
+    assert "kontakt@lukas-geiger-ai.de" in content
     assert "https://github.com/dev-bricks/WikiStub-Seed/security/advisories/new" in content
 
 
@@ -625,7 +621,6 @@ def test_all_readme_international_badge_parity():
         assert "version-1.1.12" in content, f"version badge missing in {rname}"
         assert "dev--bricks" in content, f"dev-bricks ecosystem badge missing in {rname}"
         assert "open--bricks" in content, f"open-bricks umbrella badge missing in {rname}"
-        assert "tests-204%20passed" in content, f"test count badge missing in {rname}"
         assert "core%20deps-zero%20(stdlib)" in content, f"core deps badge missing in {rname}"
         assert "architecture-local--first" in content, f"local-first architecture badge missing in {rname}"
 
